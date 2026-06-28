@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Personal website of Wesley Muriuki Mwaura — 20-year-old IT student at Zetech University, basketball fan, V8 Landcruiser enthusiast, and traveller from Nairobi, Kenya." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+    <title>Wesley Muriuki Mwaura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: yellowgreen;
+            border-radius: 4px;
+        }
+
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: blueviolet;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color:green;
+            max-width: 600px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #dc2626;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: blueviolet;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #dc2626;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: #f0f0f0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 0 80px;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(220, 38, 38, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(220, 38, 38, 0.05) 0%, transparent 60%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(220, 38, 38, 0.25);
+            border-radius: 100px;
+            padding: 6px 16px 6px 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #fca5a5;
+            margin-bottom: 20px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #9ca3af;
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #dc2626;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #f0f0f0;
+            border: 1px solid #333;
+        }
+        .btn-outline:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Image */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-wrapper .glow {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.15), transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-image-wrapper .avatar-frame {
+            position: relative;
+            z-index: 1;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 3px solid rgba(220, 38, 38, 0.3);
+            overflow: hidden;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 60px rgba(220, 38, 38, 0.1);
+        }
+
+        .avatar-placeholder {
+            font-size: 6rem;
+            font-weight: 800;
+            color: #dc2626;
+            user-select: none;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .about-text p {
+            color: #9ca3af;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+
+        .about-text p strong {
+            color: #f0f0f0;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(220, 38, 38, 0.2);
+            background: rgba(220, 38, 38, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .stat-card .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #dc2626;
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* ===== PASSIONS ===== */
+        .passions {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .passions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .passion-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .passion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #dc2626, transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .passion-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .passion-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(220, 38, 38, 0.2);
+            box-shadow: 0 12px 40px rgba(220, 38, 38, 0.08);
+        }
+
+        .passion-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .passion-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .passion-card p {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* ===== CAR SHOWCASE ===== */
+        .car-showcase {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .car-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .car-image-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+        }
+
+        .car-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        .car-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .car-info h3 span {
+            color: #dc2626;
+        }
+
+        .car-info p {
+            color: #9ca3af;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .car-spec {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .car-spec .spec-icon {
+            font-size: 1.2rem;
+        }
+
+        .car-spec .spec-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-spec .spec-info .spec-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .car-spec .spec-info .spec-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* ===== TEAMS ===== */
+        .teams {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(220, 38, 38, 0.06);
+        }
+
+        .team-logo {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .team-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .team-card .team-league {
+            font-size: 0.85rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .team-card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* ===== TRAVEL ===== */
+        .travel {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .travel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .travel-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .travel-card:hover {
+            border-color: rgba(220, 38, 38, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .travel-flag {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .travel-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .travel-card p {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .travel-note {
+            text-align: center;
+            margin-top: 28px;
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        footer p {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        footer .footer-heart {
+            color: #dc2626;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero p {
+                margin: 0 auto 32px;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image-wrapper .avatar-frame {
+                width: 240px;
+                height: 240px;
+            }
+
+            .hero-image-wrapper .glow {
+                width: 260px;
+                height: 260px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .car-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .car-content .car-image-wrapper {
+                order: -1;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                padding: 24px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                gap: 16px;
+                align-items: center;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .car-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        /* ===== FOCUS STYLES ===== */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 4px;
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+        .fade-in-delay-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">WM</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#passions">Passions</a></li>
+                <li><a href="#car">Ride</a></li>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#travel">Travel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-text fade-in">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Open to connect
+                </div>
+                <h1>
+                    Wesley<br>
+                    <span class="highlight">Muriuki Mwaura</span>
+                </h1>
+                <h2>IT Student &bull; Baller &bull; Adventurer</h2>
+                <p>
+                    20 years old &middot; Nairobi, Kenya &middot; Zetech University<br>
+                    Basketball. Travel. V8 Landcruisers. Celtics. United.
+                </p>
+                <div class="hero-cta">
+                    <a href="#about" class="btn btn-primary">
+                        &#8595; Explore
+                    </a>
+                    <a href="#teams" class="btn btn-outline">
+                        My Teams
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper fade-in fade-in-delay-2">
+                <div class="glow"></div>
+                <div class="avatar-frame">
+                    <img src="c:\Users\USER\OneDrive\Pictures\Screenshots\Screenshot 2026-06-28 083542.png" alt="Wesley Muriuki Mwaura"  style="width:100%;height:100%;object-fit:cover;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">Who I Am</h2>
+                <p class="section-subtitle">A quick snapshot of my world.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text fade-in fade-in-delay-1">
+                    <p>
+                        Hey there! I'm <strong>Wesley Muriuki Mwaura</strong>, a 20-year-old
+                        <strong>IT student</strong> at <strong>Zetech University</strong> in
+                        Nairobi, Kenya. I'm deeply passionate about technology, basketball,
+                        and the open road.
+                    </p>
+                    <p>
+                        My favorite color is <strong style="color:#dc2626;">red</strong> &mdash;
+                        can you tell? I live for the thrill of the game, the rumble of a
+                        <strong>V8 Landcruiser 100 Series</strong> engine, and the feeling of
+                        exploring a new country for the first time.
+                    </p>
+                    <p>
+                        Whether I'm coding, hitting the court, or planning my next adventure,
+                        I give it everything I've got.
+                    </p>
+                </div>
+                <div class="fade-in fade-in-delay-2">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"></div>
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">Years Young</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"></div>
+                            <div class="stat-value">Nairobi</div>
+                            <div class="stat-label">Kenya</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"></div>
+                            <div class="stat-value">IT</div>
+                            <div class="stat-label">Zetech University</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"></div>
+                            <div class="stat-value">Red</div>
+                            <div class="stat-label">Favorite Color</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PASSIONS ===== -->
+    <section class="passions" id="passions">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">What I Love</span>
+                <h2 class="section-title">My Passions</h2>
+                <p class="section-subtitle">The things that get me out of bed in the morning.</p>
+            </div>
+
+            <div class="passions-grid">
+                <div class="passion-card fade-in fade-in-delay-1">
+                    <div class="passion-icon"></div>
+                    <h3>Basketball</h3>
+                    <img
+                        src="c:\Users\USER\Downloads\obhleobojoc5geitsuci.avif"
+                        alt="Basketball"
+                        loading="lazy"
+                    />
+                    <p>
+                        Basketball isn't just a sport to me &mdash; it's a way of life.
+                        The court is where I feel most alive.
+                    </p>
+                </div>
+                <div class="passion-card fade-infade-in-delay-2">
+                    <div class="passion-icon"></div>
+                    <h3>Technology &amp; IT</h3>
+                    <div class="car-image-wrapper fade-in fade-in-delay-1">
+                    <img
+                        src="c:\Users\USER\Downloads\th-14.jpg"c:\Users\USER\Downloads\pexels-kampus-5937310-1024x683.jpg
+                        alt="Technology & IT"
+                        loading="lazy"
+                    />
+                    <p>
+                        Studying IT at Zetech University, I love building things
+                        with code and staying on the cutting edge.
+                    </p>
+                </div>
+                <div class="passion-card fade-in fade-in-delay-3">
+                    <div class="passion-icon"></div>
+                    <h3>V8 Landcruiser 79 Series</h3>
+                     <img
+                        src="c:\Users\USER\OneDrive\Pictures\Saved Pictures\hero-LC79-desktop_2048x2048.webp"
+                        alt="V8 Landcruiser 79 Series"
+                        loading="lazy"
+                    />
+
+                    <p>
+                        There's nothing like the sound of a V8 engine. The Landcruiser
+                        79 Series is pure muscle and class.
+                    </p>
+                </div>
+                <div class="passion-card fade-in fade-in-delay-4">
+                    <div class="passion-icon"></div>
+                    <h3>Travel &amp; Exploration</h3>
+                     <img
+                        src="c:\Users\USER\Downloads\pexels-kampus-5937310-1024x683.jpg"
+                        alt="travel and exploration"
+                        loading="lazy"
+                    />
+                    <p>
+                        New countries, new cultures, new experiences. I live for the
+                        adventure of discovering somewhere I've never been.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CAR SHOWCASE ===== -->
+    <section class="car-showcase" id="car">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">Dream Ride</span>
+                <h2 class="section-title">Toyota Landcruiser 100 Series V8</h2>
+                <p class="section-subtitle">The beast that makes my heart race.</p>
+            </div>
+
+            <div class="car-content">
+                <div class="car-image-wrapper fade-in fade-in-delay-1">
+                    <img
+                        src="c:\Users\USER\OneDrive\Pictures\Saved Pictures\anthonys-100-4.jpg"
+                        alt="Toyota Landcruiser 100 Series"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="car-info fade-in fade-in-delay-2">
+                    <h3>Toyota <span>Landcruiser</span> 100 Series</h3>
+                    <p>
+                        The Landcruiser 100 Series with a thundering V8 engine is the
+                        ultimate blend of power, luxury, and reliability. Built to
+                        conquer any terrain &mdash; from Kenyan roads to the Serengeti.
+                    </p>
+                    <div class="car-specs">
+                        <div class="car-spec">
+                            <span class="spec-icon"></span>
+                            <div class="spec-info">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">4.7L V8</span>
+                            </div>
+                        </div>
+                        <div class="car-spec">
+                            <span class="spec-icon"></span>
+                            <div class="spec-info">
+                                <span class="spec-label">Horsepower</span>
+                                <span class="spec-value">~235 HP</span>
+                            </div>
+                        </div>
+                        <div class="car-spec">
+                            <span class="spec-icon"></span>
+                            <div class="spec-info">
+                                <span class="spec-label">Drive</span>
+                                <span class="spec-value">4WD</span>
+                            </div>
+                        </div>
+                        <div class="car-spec">
+                            <span class="spec-icon"></span>
+                            <div class="spec-info">
+                                <span class="spec-label">Status</span>
+                                <span class="spec-value">Iconic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEAMS ===== -->
+    <section class="teams" id="teams">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">My Teams</span>
+                <h2 class="section-title">Sports Loyalties</h2>
+                <p class="section-subtitle">The clubs I bleed for.</p>
+            </div>
+
+            <div class="teams-grid">
+                <div class="team-card fade-in fade-in-delay-1">
+                     <img
+                        src="c:\Users\USER\Downloads\Boston_Celtics.svg.png"
+                        alt="Boston Celtics"
+                    />
+                    <h3>Boston Celtics</h3>
+                    <div class="team-league">NBA &bull; Basketball</div>
+                    <p>
+                        The winningest franchise in NBA history. Green runs deep &mdash;
+                        from Larry Bird to the 18 banners hanging in the Garden.
+                        <strong style="color:#44dc26;">#BleedGreen</strong>
+                    </p>
+                </div>
+                <div class="team-card fade-in fade-in-delay-2">
+                     <img
+                        src="c:\Users\USER\Downloads\Manchester_United_F.C.-Logo.wine.png"
+                        alt="Manchester United"
+                    />
+                    <h3>Manchester United</h3>
+                    <div class="team-league">Premier League &bull; Football</div>
+                    <p>
+                        Glory, glory Man United. The Theatre of Dreams, 20 league titles,
+                        and a never-say-die attitude. Once a Red, always a Red.
+                        <strong style="color:#dc2626;">#GGMU</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRAVEL ===== -->
+    <section class="travel" id="travel">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">Wanderlust</span>
+                <h2 class="section-title">Places I Want to Explore</h2>
+                <p class="section-subtitle">The world is big &mdash; I want to see it all.</p>
+            </div>
+
+            <div class="travel-grid">
+                <div class="travel-card fade-in fade-in-delay-1">
+                    <div class="travel-flag">🇯🇵</div>
+                    <h4>Italy</h4>
+                    <p>Monaco &amp; Sicily</p>
+                </div>
+              
+                <div class="travel-card fade-in fade-in-delay-3">
+                    <div class="travel-flag">🇪🇸</div>
+                    <h4>Spain</h4>
+                    <p>Barcelona &amp; Madrid</p>
+                </div>
+                <div class="travel-card fade-in fade-in-delay-4">
+                    <div class="travel-flag">🇺🇸</div>
+                    <h4>United States</h4>
+                    <p>Boston &amp; New York</p>
+                </div>
+               
+                <div class="travel-card fade-in fade-in-delay-2">
+                    <div class="travel-flag">🇿🇦</div>
+                    <h4>South Africa</h4>
+                    <p>Cape Town &amp; Johannesburg</p>
+                </div>
+            </div>
+
+            <p class="travel-note fade-in fade-in-delay-3">
+                &ldquo;The world is a book, and those who do not travel read only one page.&rdquo;
+                &mdash; Saint Augustine
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>
+                Made with <span class="footer-heart">&hearts;</span> by
+                Wesley Muriuki Mwaura &bull; 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ---- Hamburger toggle ----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('show');
+        });
+
+        // Close nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('show');
+            });
+        });
+
+        // ---- Scroll-triggered fade-in (Intersection Observer) ----
+        const fadeEls = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        fadeEls.forEach(el => observer.observe(el));
+
+        // ---- Navbar shadow on scroll ----
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 50) {
+                navbar.style.borderBottom = '1px solid rgba(220, 38, 38, 0.2)';
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                navbar.style.borderBottom = '1px solid rgba(220, 38, 38, 0.1)';
+                navbar.style.background = 'rgba(10, 10, 10, 0.85)';
+            }
+            lastScroll = scrollY;
+        });
+    </script>
+</body>
+</html>
